@@ -1,27 +1,26 @@
 #!/bin/sh
 # Auto-select least congested 2.4 GHz channel (1, 6, or 11) every 30 minutes.
-# Skips switching if the radio is operating in client/STA or WDS mode.
+# Skips switching if any wireless interface is in client/STA or WDS mode.
 
-MODE="$(uci -q get wireless.default_radio0.mode)"
-WDS="$(uci -q get wireless.default_radio0.wds)"
-[ "$MODE" = "sta" ] || [ "$WDS" = "1" ] && exit 0
+if uci show wireless | grep -qE "\.(mode='sta'|wds='1')"; then
+    exit 0
+fi
 
-IFACE="$(iwinfo | awk '/ESSID/{print $1; exit}')"
+IFACE="$(iw dev | awk '/Interface/{print $2; exit}')"
 [ -z "$IFACE" ] && exit 0
 
-CUR_CH="$(iwinfo "$IFACE" info | sed -n 's/.*Channel: \([0-9]*\).*/\1/p')"
+CUR_CH="$(iw dev "$IFACE" info | awk '/channel/{print $2; exit}')"
 
-# Score channels 1, 6, 11 by counting nearby APs and weighting stronger signals
-BEST_CH="$(iwinfo "$IFACE" scan 2>/dev/null | awk '
+BEST_CH="$(iw dev "$IFACE" scan 2>/dev/null | awk '
 BEGIN {
     c[1]=0; c[6]=0; c[11]=0;
     ch=0; sig=-100;
 }
-/Channel:/ {
-    for (i=1; i<=NF; i++) if ($i=="Channel:") ch=$(i+1)+0;
+/signal:/ {
+    sig=$2+0;
 }
-/Signal:/ {
-    for (i=1; i<=NF; i++) if ($i=="Signal:") sig=$(i+1)+0;
+/DS Parameter set: channel/ {
+    ch=$5+0;
     weight = 100 + sig;
     if (weight < 1) weight = 1;
     if (ch <= 3) c[1] += weight;
