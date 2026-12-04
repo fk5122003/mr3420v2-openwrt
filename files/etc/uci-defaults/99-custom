@@ -1,0 +1,17 @@
+#!/bin/sh
+# Runs on first boot and after every factory reset
+
+uci -q batch <<EOF
+set wireless.radio0.disabled='0'
+set wireless.radio0.country='PK'
+set wireless.radio0.htmode='HT20'
+set wireless.radio0.channel='6'
+set wireless.default_radio0.ssid='DeadPool'
+set wireless.default_radio0.encryption='psk2'
+set wireless.default_radio0.key='nopassword'
+set wireless.default_radio0.disabled='0'
+commit wireless
+EOF
+
+/etc/init.d/cron enable
+exit 0

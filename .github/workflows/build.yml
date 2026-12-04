@@ -1,0 +1,29 @@
+name: Build OpenWrt MR3420 v2
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ImageBuilder dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential libncurses5-dev zlib1g-dev gawk git gettext libssl-dev xsltproc wget unzip python3
+
+      - name: Build custom firmware
+        run: |
+          sed -i 's/\r$//' build.sh
+          chmod +x build.sh
+          ./build.sh
+
+      - name: Upload firmware images
+        uses: actions/upload-artifact@v4
+        with:
+          name: mr3420-v2-openwrt-19.07.10
+          path: openwrt-imagebuilder-19.07.10-ar71xx-generic.Linux-x86_64/bin/targets/ar71xx/generic/*mr3420-v2*
