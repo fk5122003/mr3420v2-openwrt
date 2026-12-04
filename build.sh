@@ -21,9 +21,9 @@ cd "$IB_NAME"
 # 19.07.10 is archived; switch opkg feed URLs from downloads.openwrt.org to archive.openwrt.org
 sed -i 's|downloads.openwrt.org|archive.openwrt.org|g' repositories.conf
 
-# Use luci-light (avoids luci-proto-ppp & luci-proto-ipv6 dependency conflicts)
+# Minimal LuCI for 19.07 (no luci-proto-ppp or luci-proto-ipv6) + strip bloat for 4 MB Flash
 make image PROFILE="tl-mr3420-v2" \
-    PACKAGES="luci-light -opkg -ppp -ppp-mod-pppoe -odhcp6c -odhcpd-ipv6only -ip6tables -kmod-ip6tables -kmod-usb-core -kmod-usb2 -kmod-usb-ledtrig-usbport" \
+    PACKAGES="uhttpd uhttpd-mod-ubus luci-base luci-mod-admin-full luci-theme-bootstrap -opkg -ppp -ppp-mod-pppoe -odhcp6c -odhcpd-ipv6only -ip6tables -kmod-ip6tables -kmod-usb-core -kmod-usb2 -kmod-usb-ledtrig-usbport" \
     FILES="$ABS_FILES"
 
 ls -lh bin/targets/ar71xx/tiny/*mr3420-v2*

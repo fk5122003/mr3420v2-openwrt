@@ -25,7 +25,7 @@ jobs:
           ./build.sh 2>&1 | tee build.log
           RC=${PIPESTATUS[0]}
           if [ "$RC" -ne 0 ]; then
-            ERR="$(tail -n 25 build.log | tr '\n' ' ' | sed 's/%/%25/g')"
+            ERR="$(grep -iE 'error|unknown package|cannot satisfy|too big|failed' build.log | tail -n 20 | tr '\n' ' ' | sed 's/%/%25/g')"
             echo "::error::Build failed (rc=$RC): $ERR"
             exit "$RC"
           fi
