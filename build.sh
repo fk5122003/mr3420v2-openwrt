@@ -18,8 +18,12 @@ fi
 ABS_FILES="$(pwd)/files"
 cd "$IB_NAME"
 
+# 19.07.10 is archived; switch opkg feed URLs from downloads.openwrt.org to archive.openwrt.org
+sed -i 's|downloads.openwrt.org|archive.openwrt.org|g' repositories.conf
+
 make image PROFILE="tl-mr3420-v2" \
-    PACKAGES="luci -ppp -ppp-mod-pppoe -odhcpd-ipv6only -ip6tables -kmod-ip6tables -kmod-nf-ipt6 -kmod-usb-core -kmod-usb2 -kmod-usb-ledtrig-usbport" \
+    PACKAGES="luci -opkg -ppp -ppp-mod-pppoe -odhcp6c -odhcpd-ipv6only -ip6tables -kmod-ip6tables -kmod-nf-ipt6 -kmod-ipv6 -kmod-usb-core -kmod-usb2 -kmod-usb-ledtrig-usbport" \
     FILES="$ABS_FILES"
 
+ls -lh bin/targets/ar71xx/tiny/*mr3420-v2*
 echo "Build complete! Firmware images are in: $(pwd)/bin/targets/ar71xx/tiny/"
