@@ -7,7 +7,7 @@ IB_URL="https://archive.openwrt.org/releases/${IB_VER}/targets/ar71xx/tiny/${IB_
 
 # Ensure Unix LF line endings and executable bits on custom files
 find files -type f -exec sed -i 's/\r$//' {} +
-chmod +x files/etc/uci-defaults/99-custom files/usr/bin/auto-channel.sh
+chmod +x files/etc/uci-defaults/99-custom files/usr/bin/auto-channel.sh files/usr/bin/sta-watchdog.sh
 
 if [ ! -d "$IB_NAME" ]; then
     echo "Downloading OpenWrt ${IB_VER} (ar71xx/tiny) ImageBuilder..."

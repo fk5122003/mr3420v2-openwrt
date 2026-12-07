@@ -1,1 +1,2 @@
 */30 * * * * /usr/bin/auto-channel.sh
+* * * * * /usr/bin/sta-watchdog.sh

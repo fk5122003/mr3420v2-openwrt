@@ -5,7 +5,7 @@ uci -q batch <<EOF
 set wireless.radio0.disabled='0'
 set wireless.radio0.country='PK'
 set wireless.radio0.htmode='HT20'
-set wireless.radio0.channel='6'
+set wireless.radio0.channel='auto'
 set wireless.default_radio0.ssid='DeadPool'
 set wireless.default_radio0.encryption='psk2'
 set wireless.default_radio0.key='nopassword'
