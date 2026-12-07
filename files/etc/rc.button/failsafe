@@ -1,0 +1,5 @@
+#!/bin/sh
+
+[ "${TYPE}" = "switch" ] || [ "${BUTTON}" = "wps" ] || echo ${BUTTON} > /tmp/failsafe_button
+
+return 0
