@@ -18,5 +18,7 @@ if [ -n "$STA_IF" ] && iw dev "$STA_IF" link 2>/dev/null | grep -q "Connected to
     exit 0
 fi
 
-logger -t sta-watchdog "STA (${STA_IF:-missing}) disconnected; reloading wifi to resync channel"
-wifi reload
+logger -t sta-watchdog "STA (${STA_IF:-missing}) disconnected; restarting wifi to resync channel"
+wifi down
+sleep 2
+wifi up

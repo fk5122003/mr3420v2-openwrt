@@ -10,7 +10,9 @@ set wireless.default_radio0.ssid='DeadPool'
 set wireless.default_radio0.encryption='psk2'
 set wireless.default_radio0.key='nopassword'
 set wireless.default_radio0.disabled='0'
+set firewall.@defaults[0].flow_offloading='1'
 commit wireless
+commit firewall
 EOF
 
 /etc/init.d/cron enable
